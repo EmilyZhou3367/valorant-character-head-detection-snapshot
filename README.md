@@ -10,7 +10,9 @@ Adding the reviewed frames increased held-out mAP50 by **9.35 percentage points 
 
 ## Quick start
 
-**To check the reported numbers**, open `Reproduce.ipynb` in Colab, leave `MODE = "replay"` and `USE_DRIVE = False`, and choose **Runtime → Run all**. A CPU runtime is sufficient. The notebook checks file hashes, selects checkpoints again from the validation logs, reconstructs the ground truth, scores saved detections and recomputes throughput from recorded timings. It also displays three of the ten regenerated figures.
+**Check the reported results on a CPU.** Replay uses saved predictions and timings. You can skip the dataset downloads and GPU setup. To train four new models and measure speed on your own hardware, follow [Full experiment](#full-experiment).
+
+**In Colab**, open [Reproduce.ipynb](Reproduce.ipynb), keep `MODE = "replay"` and `USE_DRIVE = False`, then choose **Runtime → Run all**.
 
 **From a shell**, use Python 3.11 or later in a clean environment.
 
@@ -23,11 +25,11 @@ python -m pip install -r requirements.txt
 python run.py replay
 ```
 
-A successful replay prints `PASS` after checking four checkpoint selections, eight model/split combinations, 7,332 timings and all seven numerical tables. Look in `work/replay/comparison_tables/` for CSV, JSON, PDF and PNG files and in `work/replay/figures/` for plots. Replay uses stored inference outputs. It does not train a model or time your computer.
+Look for `PASS` in the output. Replay compares all seven tables with the archived results. Under `work/replay/`, open `comparison_tables/` for the tables and `figures/` for the plots.
 
 ## Results
 
-The first four performance columns below cover the **100 Markov test frames**. FPS includes JPEG decoding, resizing, transfer, model execution, suppression and conversion back to original coordinates. The last column reports the secondary test set.
+The first four metrics use 100 test frames from two held-out Markov recordings. FPS includes image decoding and postprocessing. The last column gives mAP50 on the 511 public test images.
 
 | Detector | Training | mAP50 | Body AP50 | Head AP50 | FPS on T4 | Public mAP50 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -36,9 +38,11 @@ The first four performance columns below cover the **100 Markov test frames**. F
 | Faster R-CNN | Public | 28.62% | 50.18% | 7.05% | 19.94 | 67.27% |
 | Faster R-CNN | Combined | **35.37%** | **63.71%** | 7.03% | 19.89 | 67.05% |
 
-The operating point matters. At a confidence threshold of 0.25, YOLOv8n Combined produced false detections on **4 of 62 empty frames**, down from 20. Faster R-CNN Combined achieved the highest primary mAP50, but its corresponding count rose from 14 to 19. See [empty-frame results](reference/T6_negatives.csv), [class-level scores](reference/T3_classes.csv) and [recording-level results](reference/T7_recordings.csv).
+At a confidence threshold of 0.25, adding the 250 training frames reduced the number of empty frames with a false alarm from **20 to 4** for YOLOv8n. For Faster R-CNN, the count rose from **14 to 19** on the same 62 empty frames, even though its mAP50 improved.
 
-The two test sets differ in resolution, content and prevalence of empty frames. On the primary split, 35 of 45 annotated heads occupy less than 16² pixels after scaling. These factors may contribute to the observed gap. The design cannot isolate their effects. Each condition has one seed and the primary test set has only two recordings, with correlated frames within each. The differences are descriptive.
+After resizing, 35 of the 45 annotated heads in the Markov test set covered fewer than 256 pixels each. We used one seed per run and tested on only two held-out recordings, so these results may vary on other videos.
+
+See the [empty-frame counts](reference/T6_negatives.csv), [per-class scores](reference/T3_classes.csv) and [results by recording](reference/T7_recordings.csv).
 
 ## Full experiment
 
@@ -149,7 +153,7 @@ The archived [environment](reference/environment.json) used Python 3.13.18, PyTo
 - [replay.py](src/replay.py), [shared7.py](src/shared7.py), [measure7.py](src/measure7.py) and [results7.py](src/results7.py) implement replay, COCO scoring, benchmarking and plots. [examples7.py](src/examples7.py) selects diagnostic cases.
 - [model7.py](src/model7.py) restores the full detector state. [infer8.py](src/infer8.py), [render8.py](src/render8.py) and [demo.py](src/demo.py) process recorded video offline. The selected scenes illustrate behavior and have no role in the test metrics.
 
-This public research reproduction adapts reference scripts from the recorded experiments. The release adds portable paths, a Colab entry point and independent verification. Raw recordings, exported images, private Drive links and trained checkpoints are excluded.
+This repository adapts the Colab reference scripts used to train and evaluate the four original models. Those scripts use Torchvision’s Faster R-CNN and Ultralytics’ YOLOv8n. The public version adds configurable paths, [a Colab notebook](Reproduce.ipynb) and a CPU replay. During replay, [results7.py](src/results7.py) uses a second matching algorithm to check the COCO evaluator’s AP50 for each class on the saved predictions. The repository excludes raw videos, exported images, private Drive links and trained weights.
 
 ### References and software
 
