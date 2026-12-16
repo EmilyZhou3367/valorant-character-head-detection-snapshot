@@ -18,6 +18,7 @@
   "reference/predictions/Public_FasterRCNN_Public.json.gz": "0da17c8817d6c2898844c58d8c6fbfdcc80189324a1c43f6f4edaf6988aa7875",
   "reference/predictions/Public_YOLO_Combined.json.gz": "040527bdec0bc445b6d4a6a309a45952b48f4254a37e4712aad39357c250577e",
   "reference/predictions/Public_YOLO_Public.json.gz": "c5e21577bd3bf593874ec6f410fa690afe20d2ebd11c7377ae5412e33b7fadf8",
+  "reference/size_distribution.csv": "a5c7ccd98c26a0bbd2231a012c203b30ed6d7abd333f656a78f97e6515fe285b",
   "reference/timing.csv.gz": "7eaa6a2d5c4983965cea3194ab1039964d5abb4acdaf796b9b2b088d99d4f437",
   "reference/training/FasterRCNN_Combined.csv": "1670c5ad3ef5654ff324350f4046353d398c9c5ca93e1761ceef6734a34266dc",
   "reference/training/FasterRCNN_Public.csv": "acbf891630530638ec9bc32b6a752719010f9c880e3a49992cbe4a0674cf0a71",
