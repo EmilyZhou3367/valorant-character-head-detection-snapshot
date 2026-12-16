@@ -1,6 +1,5 @@
 # Character and head detection in recorded VALORANT gameplay
 
-[![Open the reproduction notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EmilyZhou3367/valorant-character-head-detection/blob/main/Reproduce.ipynb)
 [Recorded results](reference/README.md) · [Data and credits](data/README.md) · [Experiment settings](protocol.json)
 
 **Does adding 250 reviewed frames from a second source improve detection on unseen recordings?** We compared YOLOv8n and Faster R-CNN with a ResNet-50-FPN backbone. For each detector, we trained one model on cleaned public images and a second on those same images plus frames from five recordings. Two separate recordings supplied the primary test set.
@@ -11,7 +10,7 @@ Adding the reviewed frames increased held-out mAP50 by **9.35 percentage points 
 
 ## Quick start
 
-**To check the reported numbers**, open [Reproduce.ipynb in Colab](https://colab.research.google.com/github/EmilyZhou3367/valorant-character-head-detection/blob/main/Reproduce.ipynb), leave `MODE = "replay"` and `USE_DRIVE = False`, and choose **Runtime → Run all**. A CPU runtime is sufficient. The notebook checks file hashes, selects checkpoints again from the validation logs, reconstructs the ground truth, scores saved detections and recomputes throughput from recorded timings. It also displays three of the ten regenerated figures.
+**To check the reported numbers**, open `Reproduce.ipynb` in Colab, leave `MODE = "replay"` and `USE_DRIVE = False`, and choose **Runtime → Run all**. A CPU runtime is sufficient. The notebook checks file hashes, selects checkpoints again from the validation logs, reconstructs the ground truth, scores saved detections and recomputes throughput from recorded timings. It also displays three of the ten regenerated figures.
 
 **From a shell**, use Python 3.11 or later in a clean environment.
 
