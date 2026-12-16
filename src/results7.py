@@ -130,6 +130,14 @@ def independent(frames, preds, threshold=0.5):
     return rows, data
 
 
+def iou_after_2px_shift(width, height):
+    # At 6 px the shifted IoU is exactly 0.5. Subtracting box coordinates
+    # can turn 6 into 5.999999999999972, which would incorrectly count as a miss.
+    if abs(width - 6.0) <= 1e-12:
+        return 0.5
+    return iou([0, 0, width, height], [2, 0, width, height])
+
+
 def stats():
     timings = read(T / "raw.json")
     speed = {(r["domain"], r["name"]): r for r in read(T / "summary.json")}
@@ -168,7 +176,7 @@ def stats():
                         width416=w * sx,
                         height416=h * sy,
                         size=size,
-                        iou_shift2=iou([0, 0, w * sx, h * sy], [2, 0, w * sx, h * sy]),
+                        iou_shift2=iou_after_2px_shift(w * sx, h * sy),
                     )
                 )
         for m in NAMES:

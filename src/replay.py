@@ -10,6 +10,7 @@ from shared7 import (
     REF,
     REPO,
     C,
+    M,
     O,
     T,
     U,
@@ -107,6 +108,14 @@ def main():
             fn = domain + "_" + m + ".json"
             (U / fn).write_bytes(gzip.decompress((REF / "predictions" / (fn + ".gz")).read_bytes()))
     results7.stats()
+    # Report Table 7 uses ground-truth geometry, separate from T7_recordings.
+    column = "fraction_2px_shift_below_IoU50"
+    expected = csvread(REF / "size_distribution.csv")
+    observed = csvread(M / "size_distribution.csv")
+    assert len(expected) == len(observed) == 4
+    for ref, row in zip(expected, observed):
+        assert all(ref[k] == row[k] for k in ("domain", "category", "n"))
+        assert abs(float(ref[column]) - float(row[column])) < 1e-12, row
     results7.tables()
     results7.figures()
     # These historical tables serve only as final checks. No score is read from them upstream.
