@@ -15,8 +15,8 @@ Adding the reviewed frames increased held-out mAP50 by **9.35 percentage points 
 **From a shell**, use Python 3.11 or later in a clean environment.
 
 ```bash
-git clone https://github.com/EmilyZhou3367/valorant-character-head-detection.git
-cd valorant-character-head-detection
+git clone https://github.com/EmilyZhou3367/valorant-character-head-detection-snapshot.git
+cd valorant-character-head-detection-snapshot
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
