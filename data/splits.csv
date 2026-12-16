@@ -1,0 +1,8 @@
+view,images,positive,empty,body,head
+train_public,3280,3280,0,3460,3387
+train_combined,3530,3423,107,3750,3646
+train_markov,250,143,107,290,259
+val_public,1249,1249,0,1332,1287
+val_markov,50,23,27,27,22
+test_public,511,511,0,548,543
+test_markov,100,38,62,50,45

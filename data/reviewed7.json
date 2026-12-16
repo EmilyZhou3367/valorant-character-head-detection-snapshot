@@ -1,0 +1,10 @@
+{
+  "mkv_H_0513": "Small target near the central wall. Use projected area as a scale proxy only. Physical distance is unknown.",
+  "mkv_H_0444": "A character on the right is partly obscured by the wall. Nearby outlines complicate separation.",
+  "mkv_H_0457": "Only a portion of a body appears along the right edge. There is no visible head label here.",
+  "mkv_H_0502": "Limited visibility near the lower left. A structure and interface elements overlap the visible area. Inspect the colored outline against the frozen labels.",
+  "mkv_H_0334": "Three labeled characters are visible together with the interface overlay. The benchmark uses the archived label convention.",
+  "mkv_G_0268": "A blue translucent visual effect reduces scene contrast. This is a visibility example. No verified motion-blur annotation exists.",
+  "mkv_G_0436": "A downed-looking pose and an additional body near the edge complicate interpretation. The original reviewed annotations are retained.",
+  "mkv_H_0556": "The low, prone-looking figure has a body annotation. Target eligibility can be ambiguous in a still image. No labels were changed."
+}

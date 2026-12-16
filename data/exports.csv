@@ -1,0 +1,3 @@
+source,author,workspace,project,version,license,format,train,valid,test,total,resize,link
+gea_v2,Gea Retar,gea-retar-vdt9f,valorant-detection-c4irg,2,Public Domain,yolov8,5430,999,322,6751,416x416 center crop,https://universe.roboflow.com/gea-retar-vdt9f/valorant-detection-c4irg/dataset/2
+qadoor_v1,qadoor,qadoor,valorant-x0fdy,1,CC BY 4.0,yolov8,1439,412,206,2057,416x416 stretch,https://universe.roboflow.com/qadoor/valorant-x0fdy/dataset/1

@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "name": "YOLO_Public",
+      "detector": "YOLOv8n",
+      "train": "train_public.txt",
+      "yaml": "public.yaml",
+      "validation": "val_public.txt",
+      "test": "test_markov.txt",
+      "seed": 42,
+      "initialization": "independent COCO pretrained start per run (planned)"
+    },
+    {
+      "name": "YOLO_Combined",
+      "detector": "YOLOv8n",
+      "train": "train_combined.txt",
+      "yaml": "combined.yaml",
+      "validation": "val_public.txt",
+      "test": "test_markov.txt",
+      "seed": 42,
+      "initialization": "independent COCO pretrained start per run (planned)"
+    },
+    {
+      "name": "FasterRCNN_Public",
+      "detector": "Faster R-CNN ResNet50-FPN",
+      "train": "train_public.txt",
+      "yaml": "public.yaml",
+      "validation": "val_public.txt",
+      "test": "test_markov.txt",
+      "seed": 42,
+      "initialization": "independent COCO pretrained start per run (planned)"
+    },
+    {
+      "name": "FasterRCNN_Combined",
+      "detector": "Faster R-CNN ResNet50-FPN",
+      "train": "train_combined.txt",
+      "yaml": "combined.yaml",
+      "validation": "val_public.txt",
+      "test": "test_markov.txt",
+      "seed": 42,
+      "initialization": "independent COCO pretrained start per run (planned)"
+    }
+  ],
+  "selection": "Highest common public validation mAP@50, first in an exact tie. Rescore saved epochs with identical evaluator.",
+  "secondary_validation": "val_markov.txt",
+  "secondary_test": "test_public.txt",
+  "metric": "AP50 by category, mean AP50, precision and recall per category, frames/s on the same device.",
+  "limits": "Offline recordings only. Do not fit or tune on test splits. Markov is third-party video. No claim of independence by player or map."
+}

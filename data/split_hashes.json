@@ -1,0 +1,12 @@
+{
+  "test_markov.txt": "529d4481afbf64bbf33b03de49232bbe78c95ab0967f7f9bb71b8ccd2788702e",
+  "test_public.txt": "a3bd54318bcfead0a80beef6c2db0049ea466c947908f60c45416c18fa6ed8bb",
+  "train_combined.txt": "e1a2db8bd2f6b6addcbd146d897276be0e8ec7387ebea52ca5252167a72fa93b",
+  "train_markov.txt": "57eb4af89084709c95008cfa9a1bcf58770340301e05b7fa5fb3c29fe0035828",
+  "train_public.txt": "c316e61ec8211872dfed4b5d2aaaf6a402221336f430cdace887273dc9257bd8",
+  "val_markov.txt": "19ad6a61cfa80abddfa4e62a60b05ec7858c6325d7f18d67d3e1fa2e2952ce87",
+  "val_public.txt": "cd06473b86d8c2211bb2d990066b2a17002ca17ccf18d1f51008f316526f8bda",
+  "boxes_xyxy.csv": "5d9a1d800b47f274e388c67a748b34d8d07a28a2927cf19fa15bca6448823390",
+  "splits.csv": "5914b7f1c08ac8b007594654400a911e6e0356624a3b163c9dad98204970723c",
+  "experiments.json": "0a84d4a6579f8510fb15a65c9dd2fab0353a0d816262a323025239cb2deffd43"
+}
