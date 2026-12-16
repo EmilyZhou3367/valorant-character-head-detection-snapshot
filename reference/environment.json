@@ -1,0 +1,17 @@
+{
+  "gpu": "Tesla T4",
+  "vram": 15637086208,
+  "driver": "580.82.07",
+  "python": "3.13.18",
+  "cuda": "13.0",
+  "cudnn": 92900,
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "ultralytics": "8.4.239",
+    "pycocotools": "2.0.11",
+    "numpy": "2.4.6",
+    "matplotlib": "3.10.0"
+  },
+  "opencv": "4.14.0"
+}

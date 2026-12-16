@@ -1,0 +1,27 @@
+{
+  "ready": "57477c6e47e8fcdc290e687e7caa572685cbf87059ed3d5dd10b746595be6f85",
+  "summary": "1b89a427c99a29c82d4f64725031ff6cb135e9bb76c59bc587262bcca6f64e2f",
+  "engine": "a1c79b9dadce98f4865b86862762073f88fee0a079c037b7b5bf979983bc5348",
+  "engine_by_arch": {
+    "FasterRCNN": "a1c79b9dadce98f4865b86862762073f88fee0a079c037b7b5bf979983bc5348",
+    "YOLO": "d00847398c4b51c2f611d6390e6e8d799ac70b4a47ee5a6b1fecedb83f91411d"
+  },
+  "best": {
+    "YOLO_Public": "0998081bd3069e60f2e0dafc53fa57f82120a53c9364c2d1e472a87a69a13c7e",
+    "YOLO_Combined": "e090b4010360b4f8325b9383e5641df2eb3d3c9c2d24564a1a8fd059ebb0b3dc",
+    "FasterRCNN_Public": "74c664e506a8762c0bccb2a4472e32fe769ad98531094c2826ad8c368d1e63a2",
+    "FasterRCNN_Combined": "c9966f29ffe4c97ad0cea44b365eb6cff52c8b6f123f3a7cbb1c40c1afd9d2de"
+  },
+  "state": {
+    "YOLO_Public": "e8f081ac6eddd215d9e4ed46dff383ea4725414471af42d87fe5ab3e2e509e4a",
+    "YOLO_Combined": "1c470338f429214edd73571ea8619f773e58986fb3f9f48824402e358a85e8b1",
+    "FasterRCNN_Public": "4148e02c89239756c76a4ae0e13a3818b5e9de29339a63ed1ba777755c915864",
+    "FasterRCNN_Combined": "2314b18fd6b17e2cb6fa0899a65fdd562afbc4a20baa85a07b8ffe8ac5c589f5"
+  },
+  "archives": {
+    "YOLO_Public": "cf91f4162eddb1aefff6eb5f851d30133a89a127580065273e9cb927efc20e0a",
+    "YOLO_Combined": "2fe11c97107b6513e6d9c9f56c76d257b303682e844038ad7003f43d80304a22",
+    "FasterRCNN_Public": "10a61cafeaf84e05b6882860fba574cc53efa1ced019c5bc5e572dc435490bd3",
+    "FasterRCNN_Combined": "def31ae91da534620127b2f886daab77020e305d9b499efc383eeba65e10d756"
+  }
+}

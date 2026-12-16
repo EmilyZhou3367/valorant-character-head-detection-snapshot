@@ -1,0 +1,50 @@
+{
+  "YOLO_Public": {
+    "identity": {
+      "coco_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "initial_state": "0ce8f9ad1540808d5e880c47fa176db0c7471b64493135c2356f5377ba9fcc60",
+      "params": 3138246
+    },
+    "split_hashes": {
+      "train_public": "c316e61ec8211872dfed4b5d2aaaf6a402221336f430cdace887273dc9257bd8",
+      "val_public": "cd06473b86d8c2211bb2d990066b2a17002ca17ccf18d1f51008f316526f8bda",
+      "val_markov": "19ad6a61cfa80abddfa4e62a60b05ec7858c6325d7f18d67d3e1fa2e2952ce87"
+    }
+  },
+  "YOLO_Combined": {
+    "identity": {
+      "coco_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "initial_state": "0ce8f9ad1540808d5e880c47fa176db0c7471b64493135c2356f5377ba9fcc60",
+      "params": 3138246
+    },
+    "split_hashes": {
+      "train_combined": "e1a2db8bd2f6b6addcbd146d897276be0e8ec7387ebea52ca5252167a72fa93b",
+      "val_public": "cd06473b86d8c2211bb2d990066b2a17002ca17ccf18d1f51008f316526f8bda",
+      "val_markov": "19ad6a61cfa80abddfa4e62a60b05ec7858c6325d7f18d67d3e1fa2e2952ce87"
+    }
+  },
+  "FasterRCNN_Public": {
+    "identity": {
+      "coco_sha256": "258fb6c638b15964ddcdd1ae0748c5eef1be9e732750120cc857feed3faac384",
+      "initial_state": "b65b36334bcb930ff3d74417e8b508c54982f9df30d54e14b36bcc06dd3bddc6",
+      "params": 41304286
+    },
+    "split_hashes": {
+      "train_public": "c316e61ec8211872dfed4b5d2aaaf6a402221336f430cdace887273dc9257bd8",
+      "val_public": "cd06473b86d8c2211bb2d990066b2a17002ca17ccf18d1f51008f316526f8bda",
+      "val_markov": "19ad6a61cfa80abddfa4e62a60b05ec7858c6325d7f18d67d3e1fa2e2952ce87"
+    }
+  },
+  "FasterRCNN_Combined": {
+    "identity": {
+      "coco_sha256": "258fb6c638b15964ddcdd1ae0748c5eef1be9e732750120cc857feed3faac384",
+      "initial_state": "b65b36334bcb930ff3d74417e8b508c54982f9df30d54e14b36bcc06dd3bddc6",
+      "params": 41304286
+    },
+    "split_hashes": {
+      "train_combined": "e1a2db8bd2f6b6addcbd146d897276be0e8ec7387ebea52ca5252167a72fa93b",
+      "val_public": "cd06473b86d8c2211bb2d990066b2a17002ca17ccf18d1f51008f316526f8bda",
+      "val_markov": "19ad6a61cfa80abddfa4e62a60b05ec7858c6325d7f18d67d3e1fa2e2952ce87"
+    }
+  }
+}
