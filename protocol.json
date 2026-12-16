@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "phase5_sha256": "57477c6e47e8fcdc290e687e7caa572685cbf87059ed3d5dd10b746595be6f85",
+  "seed": 42,
+  "side": 416,
+  "public_validation": 1249,
+  "markov_validation": 50,
+  "selection": "Highest public val COCO bbox mAP at IoU 0.50, full precision, earliest on ties. Markov diagnostic only.",
+  "classes": [
+    "body",
+    "head"
+  ],
+  "nms_iou": 0.5,
+  "score_floor": 0.001,
+  "max_detections": 100,
+  "pr_score": 0.25,
+  "augment": {
+    "brightness_delta": 18,
+    "scale_range": [
+      0.85,
+      1
+    ],
+    "mild_blur_probability": 0.1
+  },
+  "schedule": "One epoch linear warm-up then cosine decay to 5% of peak, per update. Matched epoch budgets within each pair.",
+  "YOLO": {
+    "architecture": "YOLOv8n",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n.pt",
+    "batch": 32,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0005,
+    "epochs": 20,
+    "min_epochs": 12,
+    "patience": 5,
+    "ema": true
+  },
+  "FasterRCNN": {
+    "architecture": "Faster R-CNN ResNet-50-FPN",
+    "source": "https://download.pytorch.org/models/fasterrcnn_resnet50_fpn_coco-258fb6c6.pth",
+    "batch": 8,
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "lr": 0.005,
+    "weight_decay": 0.0001,
+    "epochs": 12,
+    "min_epochs": 8,
+    "patience": 4,
+    "ema": false
+  }
+}

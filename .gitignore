@@ -1,0 +1,27 @@
+# Keep source inputs, personal credentials and model artifacts outside Git.
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.ruff_cache/
+inputs/
+work/
+outputs/
+runs/
+artifacts/
+*.zip
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.mov
+*.jpeg
+*.jpg
+*.log
