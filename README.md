@@ -1,6 +1,6 @@
 # Character and head detection in recorded VALORANT gameplay
 
-[Recorded results](reference/README.md) · [Data and credits](data/README.md) · [Experiment settings](protocol.json) · [Zhou: baseline](#quick-start) · [Qin: follow-up](#reproduce-the-follow-up)
+[Recorded results](reference/README.md) · [Data and credits](data/README.md) · [Experiment settings](protocol.json) · [Zhou: data preparation & 416×416 experiments](#quick-start) · [Qin: follow-up](#reproduce-the-follow-up)
 
 **Does adding 250 reviewed frames from a second source improve detection on unseen recordings?** We compared YOLOv8n and Faster R-CNN with a ResNet-50-FPN backbone. For each detector, we trained one model on cleaned public images and a second on those same images plus frames from five recordings. Two separate recordings supplied the primary test set.
 
@@ -10,7 +10,7 @@ Adding the reviewed frames increased held-out mAP50 by **9.35 percentage points 
 
 ## Two experiments
 
-**Shiyu Zhou** trained the four 416×416 detectors, ran the error analysis, and rendered the 40-second demo. [Quick start](#quick-start) checks those archived numbers on a CPU with `python run.py replay`. [Full experiment](#full-experiment) rebuilds the data, retrains the four models, and renders the demo. Raw images and weights are not in this repository.
+**Shiyu Zhou** cleaned and split the data, trained the four 416×416 detectors, ran the error analysis, built the replay check, and rendered the 40-second demo. [Quick start](#quick-start) checks those archived numbers on a CPU with `python run.py replay`. [Full experiment](#full-experiment) rebuilds the data, retrains the four models, and renders the demo. Raw images and weights are not in this repository.
 
 **Yutong Qin** continued from those Combined checkpoints and the saved test predictions: diagnosis, Weighted Boxes Fusion with BodyGate, multi-scale inference, and a Stage-2 head specialist. [Reproduce the follow-up](#reproduce-the-follow-up). The fusion check uses the predictions already in `reference/predictions/`. Multi-scale inference and Stage-2 need the Phase 5 images and the two Combined weights from Zhou's full run.
 
