@@ -1,0 +1,9 @@
+run,class,gt,tp_025,fp_loc,fp_dup,fp_cls,fp_bg,all_score_tp_iou50,all_score_tp_iou25
+Y / C,body,50,25,3,0,0,10,32,37
+Y / C,head,45,8,8,0,0,5,10,18
+F / C,body,50,33,12,1,0,46,40,44
+F / C,head,45,7,10,0,3,19,13,15
+WBF,body,50,33,9,0,0,22,39,44
+WBF,head,45,10,2,1,0,8,17,24
+WBF + BG,body,50,33,9,0,0,22,39,44
+WBF + BG,head,45,9,1,1,0,7,17,24
