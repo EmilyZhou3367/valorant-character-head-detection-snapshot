@@ -1,6 +1,6 @@
 # Character and head detection in recorded VALORANT gameplay
 
-[Recorded results](reference/README.md) · [Data and credits](data/README.md) · [Experiment settings](protocol.json)
+[Recorded results](reference/README.md) · [Data and credits](data/README.md) · [Experiment settings](protocol.json) · [Follow-up](#follow-up-by-yutong-qin)
 
 **Does adding 250 reviewed frames from a second source improve detection on unseen recordings?** We compared YOLOv8n and Faster R-CNN with a ResNet-50-FPN backbone. For each detector, we trained one model on cleaned public images and a second on those same images plus frames from five recordings. Two separate recordings supplied the primary test set.
 
@@ -162,3 +162,32 @@ This repository adapts the Colab reference scripts used to train and evaluate th
 - [Ultralytics YOLOv8](https://docs.ultralytics.com/models/yolov8/) and [YOLOv8n COCO weights](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n.pt). See [Ultralytics licensing](https://www.ultralytics.com/license) for the upstream terms.
 - Lin et al., [Microsoft COCO](https://arxiv.org/abs/1405.0312), 2014, and the [COCO evaluator](https://github.com/cocodataset/cocoapi/tree/master/PythonAPI/pycocotools). Video processing uses [OpenCV](https://opencv.org/) and [FFmpeg](https://ffmpeg.org/).
 - [Dataset links, attribution, modifications and noncommercial terms](data/README.md). The archived metrics and file formats are documented in [reference](reference/README.md).
+- Solovyev, Wang, and Gabruseva, [Weighted Boxes Fusion](https://arxiv.org/abs/1910.13302), *Image and Vision Computing*, 2021.
+
+## Follow-up by Yutong Qin
+
+Baseline scripts, `protocol.json`, and the tables already in `reference/` are unchanged. The link above and this section are the only edits to the original README.
+
+### What was added
+
+Code is in `src/qin/`. Archived numbers are in `reference/qin/`.
+
+1. Matched-FP comparison, an error split into localization, background, and class mistakes, and a body-head containment check. Every Markov test head lies inside a body box. At 416, Faster R-CNN bodies cover 37 of 45 test heads.
+2. Weighted Boxes Fusion with equal model weights and cluster IoU 0.55, plus BodyGate with a predeclared factor of 0.5. These values were not searched on recordings G and H. At 416, Markov mAP@50 goes from 35.37% to 41.55%, and Head AP@50 from 7.03% to 20.04%.
+3. Inference at 416, 640, 800, and 1280, plus 2×2 tiling, with no retraining. Full-frame 1280 beats tiling on both detectors. WBF + BodyGate at 1280 reaches 60.33%.
+4. A Stage-2 head specialist. Body crops are resized to 192×192 and trained as a single-class YOLOv8n, without recordings G and H. Fusing stage-1 and stage-2 heads reaches 51.73% mAP@50 at 416 and 64.89% at 1280 (Head AP@50 54.33%). G244 stays a miss: IoU rises from 0.174 to 0.433.
+
+```bash
+python src/qin/qin_structural_fusion.py --repo . --out-dir work/qin --no-fig
+python src/qin/self_test.py
+python src/qin/multiscale_tiling.py --repo . --images <phase5_dir> --model YOLO_Combined --weights <yolo_best.pt> --scales 416 640 800 1280 --tile-grid 2 --tile-size 640 --out-dir work/multiscale
+python src/qin/body_crop_head.py build-crops --repo . --images <phase5_dir> --out-dir work/crop_dataset
+```
+
+The first two commands use saved predictions and do not need images or weights. The last two need the Phase 5 images and the Combined checkpoints, which this repository does not contain. Output under `work/` is gitignored.
+
+The demo renderer is not in this repository. It depends on local weight and video paths.
+
+### What changed
+
+No baseline script, split, or archived baseline number was edited. The new files are only under `src/qin/` and `reference/qin/`.

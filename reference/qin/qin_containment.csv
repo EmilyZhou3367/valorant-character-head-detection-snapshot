@@ -1,0 +1,8 @@
+subset,heads,covered_050,covered_080,coverage_050_pct
+public_train_gt_body,3387,3367,3364,99.41
+markov_train_gt_body,259,259,259,100.00
+markov_valid_gt_body,22,22,22,100.00
+markov_test_gt_body,45,45,45,100.00
+markov_test_Y/C_det_body@0.25,45,27,20,60.00
+markov_test_F/C_det_body@0.25,45,37,35,82.22
+markov_test_WBF_det_body@0.25,45,37,35,82.22
