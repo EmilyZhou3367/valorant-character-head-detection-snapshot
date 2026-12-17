@@ -1,12 +1,18 @@
 # Character and head detection in recorded VALORANT gameplay
 
-[Recorded results](reference/README.md) · [Data and credits](data/README.md) · [Experiment settings](protocol.json) · [Follow-up](#follow-up-by-yutong-qin)
+[Recorded results](reference/README.md) · [Data and credits](data/README.md) · [Experiment settings](protocol.json) · [Zhou: baseline](#quick-start) · [Qin: follow-up](#reproduce-the-follow-up)
 
 **Does adding 250 reviewed frames from a second source improve detection on unseen recordings?** We compared YOLOv8n and Faster R-CNN with a ResNet-50-FPN backbone. For each detector, we trained one model on cleaned public images and a second on those same images plus frames from five recordings. Two separate recordings supplied the primary test set.
 
 Adding the reviewed frames increased held-out mAP50 by **9.35 percentage points for YOLOv8n** and **6.75 points for Faster R-CNN**. Most of the improvement came from detecting bodies. Head AP50 remained low, and neither detector reached the proposed 0.70 mAP50 target on held-out footage.
 
 ![The four detectors scored 0.238 to 0.354 mAP50 on held-out Markov recordings and 0.671 to 0.786 on the public test split.](results.png)
+
+## Two experiments
+
+**Shiyu Zhou** trained the four 416×416 detectors, ran the error analysis, and rendered the 40-second demo. [Quick start](#quick-start) checks those archived numbers on a CPU with `python run.py replay`. [Full experiment](#full-experiment) rebuilds the data, retrains the four models, and renders the demo. Raw images and weights are not in this repository.
+
+**Yutong Qin** continued from those Combined checkpoints and the saved test predictions: diagnosis, Weighted Boxes Fusion with BodyGate, multi-scale inference, and a Stage-2 head specialist. [Reproduce the follow-up](#reproduce-the-follow-up). The fusion check uses the predictions already in `reference/predictions/`. Multi-scale inference and Stage-2 need the Phase 5 images and the two Combined weights from Zhou's full run.
 
 ## Quick start
 
@@ -164,30 +170,77 @@ This repository adapts the Colab reference scripts used to train and evaluate th
 - [Dataset links, attribution, modifications and noncommercial terms](data/README.md). The archived metrics and file formats are documented in [reference](reference/README.md).
 - Solovyev, Wang, and Gabruseva, [Weighted Boxes Fusion](https://arxiv.org/abs/1910.13302), *Image and Vision Computing*, 2021.
 
-## Follow-up by Yutong Qin
+## Reproduce the follow-up
 
-Baseline scripts, `protocol.json`, and the tables already in `reference/` are unchanged. The link above and this section are the only edits to the original README.
-
-### What was added
-
-Code is in `src/qin/`. Archived numbers are in `reference/qin/`.
-
-1. Matched-FP comparison, an error split into localization, background, and class mistakes, and a body-head containment check. Every Markov test head lies inside a body box. At 416, Faster R-CNN bodies cover 37 of 45 test heads.
-2. Weighted Boxes Fusion with equal model weights and cluster IoU 0.55, plus BodyGate with a predeclared factor of 0.5. These values were not searched on recordings G and H. At 416, Markov mAP@50 goes from 35.37% to 41.55%, and Head AP@50 from 7.03% to 20.04%.
-3. Inference at 416, 640, 800, and 1280, plus 2×2 tiling, with no retraining. Full-frame 1280 beats tiling on both detectors. WBF + BodyGate at 1280 reaches 60.33%.
-4. A Stage-2 head specialist. Body crops are resized to 192×192 and trained as a single-class YOLOv8n, without recordings G and H. Fusing stage-1 and stage-2 heads reaches 51.73% mAP@50 at 416 and 64.89% at 1280 (Head AP@50 54.33%). G244 stays a miss: IoU rises from 0.174 to 0.433.
+Yutong Qin's scripts are in `src/qin/`. Archived tables are in `reference/qin/`. Install the same environment as the full experiment before the image and training steps:
 
 ```bash
-python src/qin/qin_structural_fusion.py --repo . --out-dir work/qin --no-fig
-python src/qin/self_test.py
-python src/qin/multiscale_tiling.py --repo . --images <phase5_dir> --model YOLO_Combined --weights <yolo_best.pt> --scales 416 640 800 1280 --tile-grid 2 --tile-size 640 --out-dir work/multiscale
-python src/qin/body_crop_head.py build-crops --repo . --images <phase5_dir> --out-dir work/crop_dataset
+python -m pip install -r requirements-full.txt
 ```
 
-The first two commands use saved predictions and do not need images or weights. The last two need the Phase 5 images and the Combined checkpoints, which this repository does not contain. Output under `work/` is gitignored.
+After `python run.py full`, or after `prepare` plus `evaluate`, the images are in `work/phase5/` and the checkpoints are `work/weights/YOLO_Combined/best.pt` and `work/weights/FasterRCNN_Combined/best.pt`.
 
-The demo renderer is not in this repository. It depends on local weight and video paths.
+### 1. Diagnosis, WBF, and BodyGate
 
-### What changed
+This step reads the annotations and the eight prediction files in `reference/predictions/`. It does not load images or weights. It checks the 416 baseline numbers, then writes the matched-FP, error-split, containment, and WBF + BodyGate tables. WBF uses equal weights and cluster IoU 0.55. BodyGate uses the predeclared factor 0.5. On the Markov test set this is the step that moves mAP@50 from 35.37% to 41.55%.
 
-No baseline script, split, or archived baseline number was edited. The new files are only under `src/qin/` and `reference/qin/`.
+```bash
+python src/qin/qin_structural_fusion.py --repo . --out-dir work/qin
+python src/qin/self_test.py
+```
+
+`self_test.py` checks tile coverage, the crop coordinate round trip, NMS, and AP@50. Tables and `11_qin_fusion.pdf` land in `work/qin/`.
+
+### 2. Multi-scale inference
+
+No retraining. Each command scores one Combined checkpoint at 416, 640, 800, and 1280, then a 2×2 tiling at 640. Compare the printed rows with `reference/qin/qin_multiscale.csv`.
+
+```bash
+python src/qin/multiscale_tiling.py \
+  --repo . \
+  --images-root work/phase5 \
+  --weights work/weights/YOLO_Combined/best.pt \
+  --model-name YOLO_Combined \
+  --scales 416 640 800 1280 \
+  --tile-grid 2 \
+  --tile-side 640 \
+  --out-dir work/qin/multiscale_yolo
+
+python src/qin/multiscale_tiling.py \
+  --repo . \
+  --images-root work/phase5 \
+  --weights work/weights/FasterRCNN_Combined/best.pt \
+  --model-name FasterRCNN_Combined \
+  --scales 416 640 800 1280 \
+  --tile-grid 2 \
+  --tile-side 640 \
+  --out-dir work/qin/multiscale_faster
+```
+
+### 3. Stage-2 head specialist
+
+`build-crops` cuts a padded body window from each full-resolution training frame and writes a single-class head dataset. `train` starts from COCO `yolov8n.pt`, uses image size 192, batch 32, and seed 42. The reported run used 18 epochs; the script default is 30, so pass `--epochs 18`. `evaluate` scores that specialist on the Markov test set. Pass one stage-1 prediction file to also fuse those boxes with the specialist. The recorded end-to-end table, including the fusion of both detectors with the specialist, is `reference/qin/qin_stage2.csv`.
+
+```bash
+python src/qin/body_crop_head.py build-crops \
+  --repo . \
+  --images-root work/phase5 \
+  --crop-dir work/qin/crop_dataset
+
+python src/qin/body_crop_head.py train \
+  --crop-dir work/qin/crop_dataset \
+  --imgsz 192 \
+  --epochs 18 \
+  --batch 32 \
+  --run-dir work/qin/runs \
+  --name head_specialist_192
+
+python src/qin/body_crop_head.py evaluate \
+  --repo . \
+  --images-root work/phase5 \
+  --stage2-weights work/qin/runs/head_specialist_192/weights/best.pt \
+  --proposal-source preds \
+  --stage1-preds reference/predictions/Markov_FasterRCNN_Combined.json.gz
+```
+
+Repeat `evaluate` with `reference/predictions/Markov_YOLO_Combined.json.gz` for the YOLOv8n side. Outputs under `work/` are gitignored.
